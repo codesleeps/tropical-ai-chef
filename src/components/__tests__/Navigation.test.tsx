@@ -21,7 +21,6 @@ describe("Navigation Component", () => {
       "About",
       "Benefits",
       "Blog",
-      "Orders",
     ];
 
     expectedNavItems.forEach((item) => {
@@ -51,21 +50,26 @@ describe("Navigation Component", () => {
       "href",
       "/blog"
     );
-    expect(screen.getByRole("link", { name: "Orders" })).toHaveAttribute(
-      "href",
-      "/orders"
-    );
+    // Orders exists as a route but is not surfaced until there is something to order.
+    expect(screen.queryByRole("link", { name: "Orders" })).not.toBeInTheDocument();
   });
 
-  it("renders action buttons on desktop", () => {
+  it("renders a login button and no phantom cart", () => {
     render(<Navigation />);
 
-    // These buttons should be hidden on mobile (lg:flex class)
-    const loginButton = screen.getByRole("button", { name: /login/i });
-    const cartButton = screen.getByRole("button", { name: /cart/i });
+    expect(screen.getByRole("button", { name: /login/i })).toBeInTheDocument();
+    // The cart and favourites counters were fake; they must not come back.
+    expect(screen.queryByRole("button", { name: /cart/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /favorites/i })).not.toBeInTheDocument();
+  });
 
-    expect(loginButton).toBeInTheDocument();
-    expect(cartButton).toBeInTheDocument();
+  it("opens the auth modal from the login button", async () => {
+    const user = userEvent.setup();
+    render(<Navigation />);
+
+    await user.click(screen.getByRole("button", { name: /login/i }));
+
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
   });
 
   it("renders mobile menu trigger", () => {
