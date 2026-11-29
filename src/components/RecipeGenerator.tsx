@@ -1181,13 +1181,15 @@ ${recipe.generationTime ? ` *in ${recipe.generationTime}ms*` : ""}`;
                   return (
                     <div
                       key={category.id}
-                      className="flex flex-wrap items-center gap-x-1 gap-y-1"
+                      className="flex items-start gap-x-2"
                     >
-                      <span className="flex shrink-0 items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-                        <span aria-hidden="true">{category.emoji}</span>
+                      {/* Fixed label column: every chip starts on the same vertical edge */}
+                      <span className="mt-1.5 w-[74px] shrink-0 text-[10px] font-semibold uppercase leading-tight tracking-wide text-muted-foreground">
+                        <span aria-hidden="true">{category.emoji}</span>{" "}
                         {category.label}
                       </span>
-                      {items.map((addIn) => {
+                      <div className="flex flex-1 flex-wrap gap-1.5">
+                        {items.map((addIn) => {
                           const isSelected = selectedAddIns.includes(addIn.id);
                           return (
                             <button
@@ -1196,7 +1198,7 @@ ${recipe.generationTime ? ` *in ${recipe.generationTime}ms*` : ""}`;
                               onClick={() => toggleAddIn(addIn.id)}
                               aria-pressed={isSelected}
                               title={`${addIn.rationale} - ${addIn.dose}`}
-                              className={`flex items-center gap-1 rounded-full border px-2 py-1 text-[11px] leading-none transition-all ${category.color} ${
+                              className={`flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-[11px] leading-none transition-all ${category.color} ${
                                 isSelected
                                   ? "border-primary font-medium text-foreground ring-1 ring-primary/40"
                                   : "border-transparent hover:border-primary/50"
@@ -1205,8 +1207,9 @@ ${recipe.generationTime ? ` *in ${recipe.generationTime}ms*` : ""}`;
                               <span>{addIn.emoji}</span>
                               <span>{addIn.name}</span>
                             </button>
-                        );
-                      })}
+                          );
+                        })}
+                      </div>
                     </div>
                   );
                 })}
