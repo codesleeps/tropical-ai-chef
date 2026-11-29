@@ -3,6 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Content Security Policy. GitHub Pages cannot send response headers, so this meta tag is the
+         only enforcement available. Keep every origin in this list justified: 'self' for the app,
+         Supabase for auth/database/edge functions, the LLM APIs the app can call directly when a user
+         brings their own key, Google Fonts for the type, and Google Analytics for consent-gated stats. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.deepseek.com https://api.openai.com https://generativelanguage.googleapis.com https://api-inference.huggingface.co https://www.google-analytics.com https://region1.google-analytics.com https://fonts.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tropical AI Chef">
 <meta property="og:title" content="Tropical AI Chef — AI Recipe & Juice Assistant">
@@ -40,6 +49,7 @@
     
     
     
+    
 
     <!-- Twitter -->
     
@@ -62,24 +72,24 @@
     <link rel="canonical" href="https://ailifejuices.online/" />
 
     <!-- Web App Manifest -->
-    <link rel="manifest" href="./manifest.json" />
+    <link rel="manifest" href="/tropical-ai-chef/manifest.json" />
 
     <!-- Favicon and Icons -->
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/tropical-ai-chef/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/tropical-ai-chef/favicon.ico" />
     <link
       rel="icon"
       type="image/svg+xml"
       sizes="32x32"
-      href="./favicon-32x32.svg"
+      href="/tropical-ai-chef/favicon-32x32.png"
     />
     <link
       rel="icon"
       type="image/svg+xml"
       sizes="16x16"
-      href="./favicon-16x16.svg"
+      href="/tropical-ai-chef/favicon-16x16.png"
     />
-    <link rel="apple-touch-icon" sizes="180x180" href="./icon-apple-touch.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/tropical-ai-chef/icon-apple-touch.png" />
 
     <!-- Preconnect to external domains -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -93,7 +103,7 @@
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Tropical AI Chef",
-        "url": "https://codesleeps.github.io/tropical-ai-chef",
+        "url": "https://ailifejuices.online",
         "description": "Create personalized tropical juice recipes with our AI-powered generator",
         "applicationCategory": "LifestyleApplication",
         "operatingSystem": "Web Browser",
@@ -115,7 +125,7 @@
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "Tropical AI Chef",
-        "url": "https://codesleeps.github.io/tropical-ai-chef",
+        "url": "https://ailifejuices.online",
         "logo": "https://ailifejuices.online/logo.png",
         "description": "AI-powered tropical juice recipe generator providing healthy, personalized beverage recipes",
         "contactPoint": {
@@ -125,8 +135,8 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-Q1B5yvwE.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BlUxQNCP.css">
+    <script type="module" crossorigin src="/tropical-ai-chef/assets/index-NCeF2bkt.js"></script>
+    <link rel="stylesheet" crossorigin href="/tropical-ai-chef/assets/index-BWGlCeNH.css">
   </head>
 
   <body>

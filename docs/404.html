@@ -3,6 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Content Security Policy. GitHub Pages cannot send response headers, so this meta tag is the
+         only enforcement available. Keep every origin in this list justified: 'self' for the app,
+         Supabase for auth/database/edge functions, the LLM APIs the app can call directly when a user
+         brings their own key, Google Fonts for the type, and Google Analytics for consent-gated stats. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.deepseek.com https://api.openai.com https://generativelanguage.googleapis.com https://api-inference.huggingface.co https://www.google-analytics.com https://region1.google-analytics.com https://fonts.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tropical AI Chef">
+<meta property="og:title" content="Tropical AI Chef — AI Recipe & Juice Assistant">
+<meta property="og:description" content="Turn what's in your fridge into tropical recipes and fresh juices with an AI chef.">
+<meta property="og:url" content="https://ailifejuices.online/">
+<meta property="og:image" content="https://ailifejuices.online/og-share.jpg">
+<meta property="og:image:secure_url" content="https://ailifejuices.online/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tropical AI Chef — AI Recipe & Juice Assistant">
+<meta name="twitter:description" content="Turn what's in your fridge into tropical recipes and fresh juices with an AI chef.">
+<meta name="twitter:image" content="https://ailifejuices.online/og-share.jpg">
+<meta name="twitter:image:alt" content="Tropical AI Chef — AI Recipe & Juice Assistant">
+<meta name="theme-color" content="#111111">
 
     <!-- Primary Meta Tags -->
     <title>Tropical AI Chef - AI-Powered Recipe Generator</title>
@@ -17,42 +42,22 @@
     />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://codesleeps.github.io/tropical-ai-chef/" />
-    <meta
-      property="og:title"
-      content="Tropical AI Chef - AI-Powered Recipe Generator"
-    />
-    <meta
-      property="og:description"
-      content="Create personalized tropical juice recipes with our AI-powered generator. Discover healthy, delicious blends of exotic fruits and vegetables."
-    />
-    <meta
-      property="og:image"
-      content="https://codesleeps.github.io/tropical-ai-chef/og-image.jpg"
-    />
-    <meta property="og:site_name" content="Tropical AI Chef" />
-    <meta property="og:locale" content="en_US" />
+    
+    
+    
+    
+    
+    
+    
+    
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta
-      property="twitter:url"
-      content="https://codesleeps.github.io/tropical-ai-chef/"
-    />
-    <meta
-      property="twitter:title"
-      content="Tropical AI Chef - AI-Powered Recipe Generator"
-    />
-    <meta
-      property="twitter:description"
-      content="Create personalized tropical juice recipes with our AI-powered generator. Discover healthy, delicious blends of exotic fruits and vegetables."
-    />
-    <meta
-      property="twitter:image"
-      content="https://codesleeps.github.io/tropical-ai-chef/og-image.jpg"
-    />
-    <meta name="twitter:creator" content="@tropicalai" />
+    
+    
+    
+    
+    
+    
 
     <!-- Additional Meta Tags -->
     <meta name="robots" content="index, follow" />
@@ -64,7 +69,7 @@
     <meta name="msapplication-TileColor" content="#FF6B35" />
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://codesleeps.github.io/tropical-ai-chef/" />
+    <link rel="canonical" href="https://ailifejuices.online/" />
 
     <!-- Web App Manifest -->
     <link rel="manifest" href="/tropical-ai-chef/manifest.json" />
@@ -76,15 +81,15 @@
       rel="icon"
       type="image/svg+xml"
       sizes="32x32"
-      href="/tropical-ai-chef/favicon-32x32.svg"
+      href="/tropical-ai-chef/favicon-32x32.png"
     />
     <link
       rel="icon"
       type="image/svg+xml"
       sizes="16x16"
-      href="/tropical-ai-chef/favicon-16x16.svg"
+      href="/tropical-ai-chef/favicon-16x16.png"
     />
-    <link rel="apple-touch-icon" sizes="180x180" href="/tropical-ai-chef/icon-apple-touch.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/tropical-ai-chef/icon-apple-touch.png" />
 
     <!-- Preconnect to external domains -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -98,7 +103,7 @@
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Tropical AI Chef",
-        "url": "https://codesleeps.github.io/tropical-ai-chef",
+        "url": "https://ailifejuices.online",
         "description": "Create personalized tropical juice recipes with our AI-powered generator",
         "applicationCategory": "LifestyleApplication",
         "operatingSystem": "Web Browser",
@@ -120,8 +125,8 @@
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "Tropical AI Chef",
-        "url": "https://codesleeps.github.io/tropical-ai-chef",
-        "logo": "https://codesleeps.github.io/tropical-ai-chef/logo.png",
+        "url": "https://ailifejuices.online",
+        "logo": "https://ailifejuices.online/logo.png",
         "description": "AI-powered tropical juice recipe generator providing healthy, personalized beverage recipes",
         "contactPoint": {
           "@type": "ContactPoint",
@@ -130,8 +135,8 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="/tropical-ai-chef/assets/index-Q1B5yvwE.js"></script>
-    <link rel="stylesheet" crossorigin href="/tropical-ai-chef/assets/index-BlUxQNCP.css">
+    <script type="module" crossorigin src="/tropical-ai-chef/assets/index-NCeF2bkt.js"></script>
+    <link rel="stylesheet" crossorigin href="/tropical-ai-chef/assets/index-BWGlCeNH.css">
   </head>
 
   <body>
