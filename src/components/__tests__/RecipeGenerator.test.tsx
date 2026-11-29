@@ -223,13 +223,13 @@ describe("RecipeGenerator Component", () => {
       name: /Healthy add-ins/i,
     });
     expect(addInsTrigger).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByRole("button", { name: /Hemp Hearts/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Chia Seeds/i })).not.toBeInTheDocument();
 
     // Expanding reveals the add-in chips, which are aria-pressed toggles.
     await user.click(addInsTrigger);
     expect(addInsTrigger).toHaveAttribute("aria-expanded", "true");
 
-    const chip = await screen.findByRole("button", { name: /Hemp Hearts/i });
+    const chip = await screen.findByRole("button", { name: /Chia Seeds/i });
     expect(chip).toHaveAttribute("aria-pressed", "false");
     await user.click(chip);
     expect(chip).toHaveAttribute("aria-pressed", "true");

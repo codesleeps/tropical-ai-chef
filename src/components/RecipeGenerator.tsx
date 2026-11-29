@@ -1175,25 +1175,19 @@ ${recipe.generationTime ? ` *in ${recipe.generationTime}ms*` : ""}`;
                     : "Optional - boosts, powders, seeds..."
                 }
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-muted-foreground">
-                    Tap to add or remove
-                  </span>
-                  <span className="text-xs text-muted-foreground">
-                    {selectedAddIns.length} selected
-                  </span>
-                </div>
                 {ADD_IN_CATEGORIES.map((category) => {
                   const items = SMOOTHIE_ADD_INS.filter((a) => a.category === category.id);
                   if (items.length === 0) return null;
                   return (
-                    <div key={category.id} className="space-y-1.5">
-                      <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                        <span>{category.emoji}</span>
-                        <span>{category.label}</span>
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {items.map((addIn) => {
+                    <div
+                      key={category.id}
+                      className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5"
+                    >
+                      <span className="flex w-full items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:w-auto">
+                        <span aria-hidden="true">{category.emoji}</span>
+                        {category.label}
+                      </span>
+                      {items.map((addIn) => {
                           const isSelected = selectedAddIns.includes(addIn.id);
                           return (
                             <button
@@ -1211,9 +1205,8 @@ ${recipe.generationTime ? ` *in ${recipe.generationTime}ms*` : ""}`;
                               <span>{addIn.emoji}</span>
                               <span>{addIn.name}</span>
                             </button>
-                          );
-                        })}
-                      </div>
+                        );
+                      })}
                     </div>
                   );
                 })}

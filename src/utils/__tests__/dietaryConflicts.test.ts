@@ -36,8 +36,8 @@ describe("checkAddInConflicts", () => {
     expect(conflicts.some((c) => c.severity === "block")).toBe(true);
   });
 
-  it("allows quinoa flakes for coeliac", () => {
-    const conflicts = checkAddInConflicts("coeliac", pick("quinoa-flakes"));
+  it("allows ground flaxseed for coeliac", () => {
+    const conflicts = checkAddInConflicts("coeliac", pick("ground-flaxseed"));
     expect(conflicts.filter((c) => c.severity === "block")).toEqual([]);
   });
 
