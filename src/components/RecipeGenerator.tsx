@@ -1181,14 +1181,14 @@ ${recipe.generationTime ? ` *in ${recipe.generationTime}ms*` : ""}`;
                   return (
                     <div
                       key={category.id}
-                      className="flex items-start gap-x-2"
+                      className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5"
                     >
-                      {/* Fixed label column: every chip starts on the same vertical edge */}
-                      <span className="mt-1.5 w-[74px] shrink-0 text-[10px] font-semibold uppercase leading-tight tracking-wide text-muted-foreground">
+                      {/* Inline label: keeps the panel short; the tag cloud wraps around it */}
+                      <span className="shrink-0 text-[10px] font-semibold uppercase leading-tight tracking-wide text-muted-foreground">
                         <span aria-hidden="true">{category.emoji}</span>{" "}
                         {category.label}
                       </span>
-                      <div className="flex flex-1 flex-wrap gap-1.5">
+                      <div className="contents">
                         {items.map((addIn) => {
                           const isSelected = selectedAddIns.includes(addIn.id);
                           return (
