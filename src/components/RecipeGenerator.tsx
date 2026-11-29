@@ -1448,6 +1448,14 @@ ${recipe.generationTime ? ` *in ${recipe.generationTime}ms*` : ""}`;
           )}
         </div>
 
+        {activeStep === 1 && !canLeaveStep1 && (
+          <p className="text-center text-xs text-muted-foreground">
+            {selectedFruits.length === 0
+              ? "Pick at least one fruit to continue."
+              : "Choose a juice style above to continue."}
+          </p>
+        )}
+
         {/* Service Info & Security Status */}
         <div className="text-center text-xs text-muted-foreground border-t pt-4 space-y-2">
           <p>

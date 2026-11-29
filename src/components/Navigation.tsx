@@ -75,7 +75,6 @@ export const Navigation = () => {
     { name: "Home", path: "/" },
     { name: "Recipe Generator", path: "/recipes" },
     { name: "For Venues", path: "/for-venues" },
-    { name: "Cost Calculator", path: "/cost-calculator" },
     { name: "About", path: "/about" },
     { name: "Benefits", path: "/benefits" },
     { name: "Blog", path: "/blog" },
