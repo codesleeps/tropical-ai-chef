@@ -95,28 +95,33 @@ export const RecipeDisplay = ({ recipe }: RecipeDisplayProps) => {
   let servings = "2 servings";
   let modelInfo = "";
 
+  // The model sometimes wraps values in **markdown emphasis**, which used to leak into
+  // the badges as a literal "** 3 minutes".
+  const clean = (value: string) =>
+    value.replace(/\*\*/g, "").replace(/^[*_\s]+|[*_\s]+$/g, "").trim();
+
   let currentSection = "";
   lines.forEach((line) => {
     const l = line.trim();
     if (l.startsWith("# ")) {
-      title = l.replace("# ", "").replace(" 🥤", "").replace(" 🍹", "").trim();
+      title = clean(l.replace("# ", "").replace(" 🥤", "").replace(" 🍹", ""));
     } else if (l.startsWith("## ")) {
       currentSection = l.replace("## ", "").replace(":", "").toLowerCase().trim();
     } else if (l.startsWith("- ")) {
       const val = l.replace("- ", "");
       if (currentSection.includes("ingredients")) {
-        ingredients.push(val);
+        ingredients.push(clean(val));
       } else if (currentSection.includes("benefits") || currentSection.includes("nutritional")) {
-        benefits.push(val);
+        benefits.push(clean(val));
       } else if (currentSection.includes("tips")) {
-        tips.push(val);
+        tips.push(clean(val));
       }
     } else if (l.match(/^\d+\./)) {
       instructions.push(l.replace(/^\d+\.\s*/, ""));
     } else if (l.includes("Prep Time:")) {
-      prepTime = l.split(":")[1]?.trim() || "5 mins";
+      prepTime = clean(l.split(":")[1] || "") || "5 mins";
     } else if (l.includes("Servings:")) {
-      servings = l.split(":")[1]?.trim() || "2 servings";
+      servings = clean(l.split(":")[1] || "") || "2 servings";
     } else if (l.startsWith("*Generated with") || l.startsWith("Generated with")) {
       modelInfo = l.replace(/\*/g, "").trim();
     }

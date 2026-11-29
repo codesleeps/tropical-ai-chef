@@ -101,11 +101,13 @@ const Saved = () => {
                   <div className="flex flex-wrap gap-2 pt-1">
                     <Badge variant="secondary" className="gap-1">
                       <Clock className="h-3 w-3" />
-                      {drink.prepTime}
+                      {String(drink.prepTime).replace(/\*+/g, "").trim()}
                     </Badge>
                     <Badge variant="secondary" className="gap-1">
                       <Users className="h-3 w-3" />
-                      {drink.servings} serving{drink.servings === 1 ? "" : "s"}
+                      {typeof drink.servings === "number"
+                        ? `${drink.servings} serving${drink.servings === 1 ? "" : "s"}`
+                        : String(drink.servings).replace(/\*+/g, "")}
                     </Badge>
                     <Badge variant="outline">
                       {new Date(drink.date).toLocaleDateString("en-GB", {
