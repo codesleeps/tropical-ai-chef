@@ -28,11 +28,32 @@ const consumeQuota = async (): Promise<number | null> => {
   return Number.isFinite(used) ? used : null;
 };
 
-const CORS_HEADERS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
+// Only the app's own origins may call this function. The function requires a JWT, so a
+// wildcard never made it an open proxy, but a third-party page has no business here.
+const ALLOWED_ORIGINS = new Set([
+  "https://ailifejuices.online",
+  "https://www.ailifejuices.online",
+  "https://codesleeps.github.io",
+  "http://localhost:5173",
+  "http://localhost:4173",
+]);
+
+const FALLBACK_ORIGIN = "https://ailifejuices.online";
+
+// Reflect the caller's origin only when it is on the allowlist; anything else gets the
+// canonical site origin, which the browser then refuses. `Vary: Origin` keeps any cache
+// in front of the function from serving one origin's header to another.
+const corsHeaders = (req: Request) => {
+  const origin = req.headers.get("origin") ?? "";
+  return {
+    "Access-Control-Allow-Origin": ALLOWED_ORIGINS.has(origin)
+      ? origin
+      : FALLBACK_ORIGIN,
+    "Vary": "Origin",
+    "Access-Control-Allow-Headers":
+      "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+  };
 };
 
 const RECIPE_SYSTEM = `You are a professional tropical juice recipe creator. Create detailed, healthy, and delicious recipes.
@@ -65,11 +86,6 @@ interface ChatTurn {
   content: string;
 }
 
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { ...CORS_HEADERS, "Content-Type": "application/json" },
-  });
 
 const clean = (value: unknown, max: number) =>
   typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -91,8 +107,15 @@ Make it creative, delicious, and include tropical flavors. The recipe should be 
 };
 
 Deno.serve(async (req: Request) => {
+  const cors = corsHeaders(req);
+  const json = (body: unknown, status = 200) =>
+    new Response(JSON.stringify(body), {
+      status,
+      headers: { ...cors, "Content-Type": "application/json" },
+    });
+
   if (req.method === "OPTIONS") {
-    return new Response(null, { headers: CORS_HEADERS });
+    return new Response(null, { headers: cors });
   }
   if (req.method !== "POST") {
     return json({ error: "method_not_allowed" }, 405);
@@ -124,7 +147,7 @@ Deno.serve(async (req: Request) => {
       }),
       {
         status: 429,
-        headers: { ...CORS_HEADERS, "Content-Type": "application/json", "Retry-After": "3600" },
+        headers: { ...cors, "Content-Type": "application/json", "Retry-After": "3600" },
       },
     );
   }

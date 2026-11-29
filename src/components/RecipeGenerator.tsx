@@ -166,6 +166,75 @@ const safeLocalStorage = {
       console.warn("localStorage not available:", e);
     }
   },
+  removeItem: (key: string): void => {
+    try {
+      if (typeof window !== "undefined" && window.localStorage) {
+        window.localStorage.removeItem(key);
+      }
+    } catch (e) {
+      console.warn("localStorage not available:", e);
+    }
+  },
+};
+
+// The bring-your-own API key is a secret. localStorage persists it indefinitely and any
+// future XSS could read it, so it lives in sessionStorage instead (gone when the tab
+// closes). Keys saved by older builds are migrated once and deleted from localStorage.
+const CUSTOM_API_KEY_STORAGE = "custom_ai_key";
+
+const safeSessionStorage = {
+  getItem: (key: string): string | null => {
+    try {
+      if (typeof window !== "undefined" && window.sessionStorage) {
+        return window.sessionStorage.getItem(key);
+      }
+    } catch (e) {
+      console.warn("sessionStorage not available:", e);
+    }
+    return null;
+  },
+  setItem: (key: string, value: string): void => {
+    try {
+      if (typeof window !== "undefined" && window.sessionStorage) {
+        window.sessionStorage.setItem(key, value);
+      }
+    } catch (e) {
+      console.warn("sessionStorage not available:", e);
+    }
+  },
+  removeItem: (key: string): void => {
+    try {
+      if (typeof window !== "undefined" && window.sessionStorage) {
+        window.sessionStorage.removeItem(key);
+      }
+    } catch (e) {
+      console.warn("sessionStorage not available:", e);
+    }
+  },
+};
+
+const loadCustomApiKey = (): string => {
+  const fromSession = safeSessionStorage.getItem(CUSTOM_API_KEY_STORAGE);
+  if (fromSession) return fromSession;
+
+  const legacy = safeLocalStorage.getItem(CUSTOM_API_KEY_STORAGE);
+  if (legacy) {
+    safeSessionStorage.setItem(CUSTOM_API_KEY_STORAGE, legacy);
+    safeLocalStorage.removeItem(CUSTOM_API_KEY_STORAGE);
+    return legacy;
+  }
+
+  return env.customAiApiKey || "";
+};
+
+const saveCustomApiKey = (value: string): void => {
+  if (value) {
+    safeSessionStorage.setItem(CUSTOM_API_KEY_STORAGE, value);
+  } else {
+    safeSessionStorage.removeItem(CUSTOM_API_KEY_STORAGE);
+  }
+  // Never leave a copy behind in the persistent store.
+  safeLocalStorage.removeItem(CUSTOM_API_KEY_STORAGE);
 };
 
 /**
@@ -226,9 +295,7 @@ export const RecipeGenerator = ({
   const [customBaseUrl, setCustomBaseUrl] = useState<string>(
     () => safeLocalStorage.getItem("custom_ai_base_url") || env.customAiBaseUrl || "https://api.deepseek.com/v1"
   );
-  const [customApiKey, setCustomApiKey] = useState<string>(
-    () => safeLocalStorage.getItem("custom_ai_key") || env.customAiApiKey || ""
-  );
+  const [customApiKey, setCustomApiKey] = useState<string>(loadCustomApiKey);
   const [customModel, setCustomModel] = useState<string>(
     () => safeLocalStorage.getItem("custom_ai_model") || env.customAiModel || "deepseek-chat"
   );
@@ -241,7 +308,7 @@ export const RecipeGenerator = ({
   }, [customBaseUrl]);
 
   useEffect(() => {
-    safeLocalStorage.setItem("custom_ai_key", customApiKey);
+    saveCustomApiKey(customApiKey);
   }, [customApiKey]);
 
   useEffect(() => {
@@ -328,7 +395,10 @@ export const RecipeGenerator = ({
       setSelectedService("openai");
     } else if (services.includes("ollama")) {
       setSelectedService("ollama");
-    } else if (services.includes("custom") && safeLocalStorage.getItem("custom_ai_key")) {
+    } else if (
+      services.includes("custom") &&
+      safeSessionStorage.getItem(CUSTOM_API_KEY_STORAGE)
+    ) {
       setSelectedService("custom");
     } else {
       setSelectedService("local");

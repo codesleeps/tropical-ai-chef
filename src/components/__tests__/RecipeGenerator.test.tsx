@@ -204,6 +204,33 @@ describe("RecipeGenerator Component", () => {
     expect(screen.getByLabelText(/Model Name/i)).toBeInTheDocument();
   });
 
+  it("migrates a legacy localStorage API key into sessionStorage and deletes it", () => {
+    window.localStorage.setItem("custom_ai_key", "sk-legacy-test");
+    window.sessionStorage.removeItem("custom_ai_key");
+
+    render(<RecipeGenerator onRecipeGenerated={mockOnRecipeGenerated} />);
+
+    expect(window.sessionStorage.getItem("custom_ai_key")).toBe("sk-legacy-test");
+    expect(window.localStorage.getItem("custom_ai_key")).toBeNull();
+  });
+
+  it("never persists a typed API key to localStorage", async () => {
+    const user = userEvent.setup();
+    window.localStorage.removeItem("custom_ai_key");
+    window.sessionStorage.removeItem("custom_ai_key");
+
+    render(<RecipeGenerator onRecipeGenerated={mockOnRecipeGenerated} />);
+
+    await user.click(
+      screen.getByRole("button", { name: /advanced settings/i })
+    );
+    await user.click(screen.getAllByText(/Custom API/i)[0]);
+    await user.type(screen.getByLabelText(/API Key/i), "sk-typed-test");
+
+    expect(window.sessionStorage.getItem("custom_ai_key")).toBe("sk-typed-test");
+    expect(window.localStorage.getItem("custom_ai_key")).toBeNull();
+  });
+
   it("keeps optional extras collapsed until step 2 is opened", async () => {
     const user = userEvent.setup();
     render(<RecipeGenerator onRecipeGenerated={mockOnRecipeGenerated} />);
