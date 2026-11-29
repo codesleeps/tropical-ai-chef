@@ -200,7 +200,7 @@ export const generateOrganizationStructuredData = () => {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
-      email: "support@tropicalai.com",
+      email: "hello@ailifejuices.online",
     },
     sameAs: [
       "https://twitter.com/tropicalai",

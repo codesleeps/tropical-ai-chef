@@ -29,19 +29,19 @@ const Footer: React.FC = () => {
       links: [
         {
           name: "General Inquiries",
-          path: "mailto:info@tropical-ai-chef.com",
+          path: "mailto:hello@ailifejuices.online",
           external: true,
           icon: Mail,
         },
         {
           name: "Legal Questions",
-          path: "mailto:legal@tropical-ai-chef.com",
+          path: "mailto:legal@ailifejuices.online",
           external: true,
           icon: FileText,
         },
         {
           name: "Privacy Concerns",
-          path: "mailto:privacy@tropical-ai-chef.com",
+          path: "mailto:privacy@ailifejuices.online",
           external: true,
           icon: Shield,
         },

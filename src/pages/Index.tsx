@@ -81,52 +81,13 @@ const Index = () => {
     },
   ];
 
-  const testimonials = [
-    {
-      name: "Sarah Johnson",
-      location: "Edgbaston, Birmingham",
-      rating: 5,
-      comment:
-        "The AI recipe generator is incredible! It created the perfect detox blend for my morning routine.",
-      avatar: "👩‍💼",
-    },
-    {
-      name: "Leroy Arthurs",
-      location: "Brixton, London",
-      rating: 5,
-      comment:
-        "Fresh ingredients, amazing flavors, and the delivery is always on time. Highly recommended!",
-      avatar: "👨‍💻",
-    },
-    {
-      name: "Emma Rodriguez",
-      location: "Bournmouth, England",
-      rating: 5,
-      comment:
-        "Finally found healthy juices that actually taste amazing. The tropical blends are my favorite!",
-      avatar: "👩‍🎨",
-    },
-  ];
-
   const stats = [
-    { number: "50K+", label: "Recipes Created", icon: "🧪" },
-    { number: "25+", label: "Tropical Fruits", icon: "🥭" },
-    { number: "95%", label: "Customer Satisfaction", icon: "⭐" },
-    { number: "24/7", label: "Fresh Delivery", icon: "🚚" },
+    { number: "11", label: "Tropical Fruits", icon: "🥭" },
+    { number: "10", label: "Juice Styles", icon: "🥤" },
+    { number: "3", label: "Steps To A Recipe", icon: "⚡" },
+    { number: "£0", label: "Free To Use", icon: "✨" },
   ];
 
-  const renderStars = (rating: number) => {
-    return Array.from({ length: 5 }, (_, i) => (
-      <span
-        key={i}
-        className={`text-sm ${
-          i < rating ? "text-yellow-400" : "text-gray-300"
-        }`}
-      >
-        ⭐
-      </span>
-    ));
-  };
 
   return (
     <PageTransition loading={isLoading}>
@@ -268,13 +229,13 @@ const Index = () => {
                     <CardHeader className="text-center pt-8">
                       <div className="text-5xl mb-4">🥤</div>
                       <CardTitle className="text-xl text-accent">
-                        Enjoy Fresh Delivery
+                        Save It And Share It
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
                       <CardDescription className="text-center">
-                        Get your personalized juices delivered fresh to your
-                        door, made with premium tropical fruits.
+                        Keep your favourite blends, share them with a link, and
+                        rebuild them from whatever is in your kitchen.
                       </CardDescription>
                     </CardContent>
                   </Card>
@@ -298,50 +259,58 @@ const Index = () => {
           </div>
         </AnimatedSection>
 
-        {/* Testimonials */}
+        {/* How it works - factual, no invented customers */}
         <AnimatedSection className="py-20 px-6" delay={0.4}>
           <div className="container mx-auto max-w-6xl">
             <div className="text-center mb-16">
               <h2 className="text-4xl md:text-5xl font-bold mb-6 text-center bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                Testimonials
+                How It Works
               </h2>
               <p className="text-xl text-foreground/70">
-                Join thousands of happy customers who've transformed their
-                health with our tropical juices
+                Three taps to a drink you can actually make, with the
+                ingredients you already have.
               </p>
             </div>
 
-            <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-              {testimonials.map((testimonial, index) => (
-                <StaggerItem key={index}>
-                  <HoverScale>
-                    <Card className="shadow-tropical border-0 h-full">
-                      <CardHeader>
-                        <div className="flex items-center gap-3 mb-4">
-                          <div className="text-3xl">{testimonial.avatar}</div>
-                          <div>
-                            <CardTitle className="text-lg">
-                              {testimonial.name}
-                            </CardTitle>
-                            <CardDescription className="text-sm">
-                              {testimonial.location}
-                            </CardDescription>
-                          </div>
-                        </div>
-                        <div className="flex justify-center mb-4">
-                          {renderStars(testimonial.rating)}
-                        </div>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-foreground/80 text-center italic">
-                          "{testimonial.comment}"
-                        </p>
-                      </CardContent>
-                    </Card>
-                  </HoverScale>
-                </StaggerItem>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8">
+              {[
+                {
+                  step: "1",
+                  emoji: "🥭",
+                  title: "Pick your fruit",
+                  body: "Eleven tropical fruits, ten juice styles. Tap what you have; the order you tap decides what leads the blend.",
+                },
+                {
+                  step: "2",
+                  emoji: "🥬",
+                  title: "Tailor it",
+                  body: "Add vegetables, healthy add-ins and dietary filters. Every option carries a dose and a caution, not just a name.",
+                },
+                {
+                  step: "3",
+                  emoji: "🥤",
+                  title: "Generate and save",
+                  body: "A full recipe with quantities, method and a health readout. Save it, share it, or rebuild it from your pantry.",
+                },
+              ].map((item) => (
+                <Card key={item.step} className="shadow-tropical border-0 h-full">
+                  <CardHeader>
+                    <div className="mb-3 flex items-center gap-3">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
+                        {item.step}
+                      </span>
+                      <span className="text-3xl" aria-hidden="true">
+                        {item.emoji}
+                      </span>
+                    </div>
+                    <CardTitle className="text-lg">{item.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-foreground/80 text-sm">{item.body}</p>
+                  </CardContent>
+                </Card>
               ))}
-            </StaggerContainer>
+            </div>
           </div>
         </AnimatedSection>
 

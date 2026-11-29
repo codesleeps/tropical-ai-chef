@@ -110,34 +110,34 @@ const About = () => {
                   <div className="grid grid-cols-2 gap-6">
                     <div className="text-center">
                       <div className="text-3xl font-bold text-primary mb-2">
-                        50K+
-                      </div>
-                      <div className="text-sm text-foreground/70">
-                        Recipes Created
-                      </div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-3xl font-bold text-secondary mb-2">
-                        25+
+                        11
                       </div>
                       <div className="text-sm text-foreground/70">
                         Tropical Fruits
                       </div>
                     </div>
                     <div className="text-center">
-                      <div className="text-3xl font-bold text-accent mb-2">
-                        95%
+                      <div className="text-3xl font-bold text-secondary mb-2">
+                        10
                       </div>
                       <div className="text-sm text-foreground/70">
-                        Customer Satisfaction
+                        Juice Styles
+                      </div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-accent mb-2">
+                        23
+                      </div>
+                      <div className="text-sm text-foreground/70">
+                        Healthy Add-ins
                       </div>
                     </div>
                     <div className="text-center">
                       <div className="text-3xl font-bold text-primary mb-2">
-                        24/7
+                        £0
                       </div>
                       <div className="text-sm text-foreground/70">
-                        Fresh Delivery
+                        Free To Use
                       </div>
                     </div>
                   </div>

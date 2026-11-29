@@ -103,7 +103,7 @@ export class ErrorBoundary extends Component<Props, State> {
       url: window.location.href,
     };
 
-    const mailtoLink = `mailto:support@tropicalai.com?subject=Bug Report - ${
+    const mailtoLink = `mailto:hello@ailifejuices.online?subject=Bug Report - ${
       this.state.errorId
     }&body=${encodeURIComponent(
       `Error Details:\n\n${JSON.stringify(

@@ -74,7 +74,6 @@ export const Navigation = () => {
   const navItems = [
     { name: "Home", path: "/" },
     { name: "Recipe Generator", path: "/recipes" },
-    { name: "For Venues", path: "/for-venues" },
     { name: "About", path: "/about" },
     { name: "Benefits", path: "/benefits" },
     { name: "Blog", path: "/blog" },

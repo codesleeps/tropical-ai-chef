@@ -687,10 +687,10 @@ const TermsOfService: React.FC = () => {
                     <p>
                       <strong className="text-emerald-800">Email:</strong>{" "}
                       <a
-                        href="mailto:legal@tropical-ai-chef.com"
+                        href="mailto:legal@ailifejuices.online"
                         className="text-emerald-700 hover:text-emerald-800 underline"
                       >
-                        legal@tropical-ai-chef.com
+                        legal@ailifejuices.online
                       </a>
                     </p>
                     <p>

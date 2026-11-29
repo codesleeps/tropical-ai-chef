@@ -268,10 +268,10 @@ const Legal: React.FC = () => {
                         Legal Questions:
                       </span>
                       <a
-                        href="mailto:legal@tropical-ai-chef.com"
+                        href="mailto:legal@ailifejuices.online"
                         className="text-emerald-700 hover:text-emerald-800 underline"
                       >
-                        legal@tropical-ai-chef.com
+                        legal@ailifejuices.online
                       </a>
                     </div>
                     <div className="flex items-center justify-center space-x-2">
@@ -279,10 +279,10 @@ const Legal: React.FC = () => {
                         Privacy Concerns:
                       </span>
                       <a
-                        href="mailto:privacy@tropical-ai-chef.com"
+                        href="mailto:privacy@ailifejuices.online"
                         className="text-emerald-700 hover:text-emerald-800 underline"
                       >
-                        privacy@tropical-ai-chef.com
+                        privacy@ailifejuices.online
                       </a>
                     </div>
                     <div className="text-emerald-700 font-medium">
