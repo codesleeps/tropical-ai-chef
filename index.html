@@ -3,6 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Content Security Policy. GitHub Pages cannot send response headers, so this meta tag is the
+         only enforcement available. Keep every origin in this list justified: 'self' for the app,
+         Supabase for auth/database/edge functions, the LLM APIs the app can call directly when a user
+         brings their own key, Google Fonts for the type, and Google Analytics for consent-gated stats. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.deepseek.com https://api.openai.com https://generativelanguage.googleapis.com https://api-inference.huggingface.co https://www.google-analytics.com https://region1.google-analytics.com https://fonts.googleapis.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tropical AI Chef">
 <meta property="og:title" content="Tropical AI Chef — AI Recipe & Juice Assistant">

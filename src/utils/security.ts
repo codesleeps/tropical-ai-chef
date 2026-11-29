@@ -25,7 +25,9 @@ class CSRFManager {
 
 const csrfManager = new CSRFManager();
 
-// Security Headers Configuration
+// Security headers for whatever host eventually serves this app with real response headers.
+// GitHub Pages cannot set headers, so the enforced policy today is the CSP meta tag in index.html —
+// keep the two in sync.
 export const SECURITY_HEADERS = {
   "Content-Security-Policy":
     "default-src 'self'; " +
@@ -33,13 +35,13 @@ export const SECURITY_HEADERS = {
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
     "font-src 'self' https://fonts.gstatic.com; " +
     "img-src 'self' data: https:; " +
-    "connect-src 'self' https://api.openai.com https://api-inference.huggingface.co https://www.google-analytics.com; " +
-    "frame-ancestors 'none'; " +
+    "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.deepseek.com https://api.openai.com https://generativelanguage.googleapis.com https://api-inference.huggingface.co https://www.google-analytics.com https://region1.google-analytics.com https://fonts.googleapis.com; " +
+    "frame-src 'none'; object-src 'none'; frame-ancestors 'none'; " +
     "base-uri 'self'; " +
     "form-action 'self';",
   "X-Content-Type-Options": "nosniff",
   "X-Frame-Options": "DENY",
-  "X-XSS-Protection": "1; mode=block",
+  "X-XSS-Protection": "0", // deprecated and harmful in modern browsers; CSP replaces it
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "geolocation=(), microphone=(), camera=()",
   "Strict-Transport-Security":
