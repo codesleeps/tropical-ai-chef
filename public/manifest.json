@@ -7,7 +7,11 @@
   "background_color": "#ffffff",
   "theme_color": "#FF6B35",
   "orientation": "portrait-primary",
-  "categories": ["food", "health", "lifestyle"],
+  "categories": [
+    "food",
+    "health",
+    "lifestyle"
+  ],
   "lang": "en",
   "dir": "ltr",
   "icons": [
@@ -15,16 +19,16 @@
       "src": "/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "/icon-apple-touch.svg",
+      "src": "/icon-apple-touch.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
