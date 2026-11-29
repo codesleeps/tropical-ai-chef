@@ -1183,7 +1183,7 @@ ${recipe.generationTime ? ` *in ${recipe.generationTime}ms*` : ""}`;
                       key={category.id}
                       className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5"
                     >
-                      <span className="flex w-full items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:w-auto">
+                      <span className="flex shrink-0 items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                         <span aria-hidden="true">{category.emoji}</span>
                         {category.label}
                       </span>
