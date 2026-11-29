@@ -107,7 +107,7 @@ export const SMOOTHIE_ADD_INS: SmoothieAddIn[] = [
     },
   {
       id: "ground-flaxseed",
-      name: "Ground Flaxseed",
+      name: "Flaxseed",
       emoji: "🌱",
       category: "seeds",
       rationale: "ALA omega-3 (~1.8g/tbsp), lignans and both soluble & insoluble fibre",
@@ -117,7 +117,7 @@ export const SMOOTHIE_ADD_INS: SmoothieAddIn[] = [
     },
   {
       id: "whey-protein-isolate",
-      name: "Whey Protein Isolate",
+      name: "Whey Protein",
       emoji: "🥛",
       category: "protein-powders",
       rationale: "Highest-quality fast protein (~25g/scoop, DIAAS >100, leucine-rich ~11%)",
@@ -167,7 +167,7 @@ export const SMOOTHIE_ADD_INS: SmoothieAddIn[] = [
     },
   {
       id: "greek-yogurt",
-      name: "Greek Yogurt (plain)",
+      name: "Greek Yogurt",
       emoji: "🥣",
       category: "dairy-plant-bases",
       rationale: "~15–18g protein, calcium and B12 plus live probiotic cultures per 170g",
@@ -177,7 +177,7 @@ export const SMOOTHIE_ADD_INS: SmoothieAddIn[] = [
     },
   {
       id: "coconut-milk",
-      name: "Coconut Milk (light)",
+      name: "Coconut Milk",
       emoji: "🥥",
       category: "dairy-plant-bases",
       rationale: "MCT-rich fat gives creaminess; vegan alternative to dairy",
@@ -187,7 +187,7 @@ export const SMOOTHIE_ADD_INS: SmoothieAddIn[] = [
     },
   {
       id: "almond-milk",
-      name: "Almond Milk (unsweetened)",
+      name: "Almond Milk",
       emoji: "🥛",
       category: "dairy-plant-bases",
       rationale: "Low-calorie base; fortified versions supply calcium and vitamin D",
@@ -197,7 +197,7 @@ export const SMOOTHIE_ADD_INS: SmoothieAddIn[] = [
     },
   {
       id: "dates",
-      name: "Dates (Medjool)",
+      name: "Dates",
       emoji: "🌴",
       category: "sweeteners",
       rationale: "Natural sweetener with fibre, potassium and magnesium; GI lower than table sugar but still sugar",
@@ -227,7 +227,7 @@ export const SMOOTHIE_ADD_INS: SmoothieAddIn[] = [
     },
   {
       id: "turmeric-black-pepper",
-      name: "Turmeric + Black Pepper",
+      name: "Turmeric + Pepper",
       emoji: "🟡",
       category: "spices-boosters",
       rationale: "Curcumin is anti-inflammatory in the lab but poorly absorbed; black pepper's piperine is claimed to boost absorption 2,000%",
@@ -247,7 +247,7 @@ export const SMOOTHIE_ADD_INS: SmoothieAddIn[] = [
     },
   {
       id: "cacao-nibs",
-      name: "Cacao Nibs / Raw Cacao",
+      name: "Cacao Nibs",
       emoji: "🍫",
       category: "spices-boosters",
       rationale: "Cocoa flavanols have the strongest evidence of any 'superfood' here — an EFSA-approved claim for blood-flow/endothelial function at 200mg flavanols/day",
@@ -257,7 +257,7 @@ export const SMOOTHIE_ADD_INS: SmoothieAddIn[] = [
     },
   {
       id: "maca",
-      name: "Maca Root Powder",
+      name: "Maca Powder",
       emoji: "🥔",
       category: "spices-boosters",
       rationale: "Malt-toasty flavour; claimed libido/energy/hormone benefits are NOT confirmed in rigorous human trials",

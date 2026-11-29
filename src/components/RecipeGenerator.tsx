@@ -1181,9 +1181,9 @@ ${recipe.generationTime ? ` *in ${recipe.generationTime}ms*` : ""}`;
                   return (
                     <div
                       key={category.id}
-                      className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5"
+                      className="flex flex-wrap items-center gap-x-1 gap-y-1"
                     >
-                      <span className="flex shrink-0 items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                      <span className="flex shrink-0 items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                         <span aria-hidden="true">{category.emoji}</span>
                         {category.label}
                       </span>
@@ -1196,7 +1196,7 @@ ${recipe.generationTime ? ` *in ${recipe.generationTime}ms*` : ""}`;
                               onClick={() => toggleAddIn(addIn.id)}
                               aria-pressed={isSelected}
                               title={`${addIn.rationale} - ${addIn.dose}`}
-                              className={`flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs transition-all ${category.color} ${
+                              className={`flex items-center gap-1 rounded-full border px-2 py-1 text-[11px] leading-none transition-all ${category.color} ${
                                 isSelected
                                   ? "border-primary font-medium text-foreground ring-1 ring-primary/40"
                                   : "border-transparent hover:border-primary/50"
