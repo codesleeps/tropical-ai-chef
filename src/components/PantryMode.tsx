@@ -71,6 +71,7 @@ export const PantryMode = ({ onRecipeGenerated }: PantryModeProps) => {
   const [pantry, setPantry] = useState<string[]>(loadPantry);
   const [activeMatch, setActiveMatch] = useState<string | null>(null);
   const [isAiGenerating, setIsAiGenerating] = useState(false);
+  const [isCtaGenerating, setIsCtaGenerating] = useState(false);
 
   const persist = useCallback((next: string[]) => {
     setPantry(next);
@@ -110,6 +111,60 @@ export const PantryMode = ({ onRecipeGenerated }: PantryModeProps) => {
     toast.success(`${match.recipe.name} is ready to blend! 🥤`);
   };
 
+  /**
+   * Deterministic, offline recipe built from exactly what the user ticked.
+   * Used as the fallback so the CTA is never a dead end.
+   */
+  const buildSelectionMatch = (selection: string[]): PantryMatch => ({
+    recipe: {
+      name: "Your Pantry Blend",
+      fruits: selection,
+      style: "Smoothie",
+      time: "5 mins",
+      rating: 0,
+      reviews: 0,
+      description: "A fresh blend built from what's already in your kitchen.",
+      emoji: "🥤",
+    },
+    have: selection,
+    missing: [],
+    matchPct: 100,
+    ready: true,
+  });
+
+  /**
+   * Shared generation path: try Chef AI when the user is signed in and the
+   * provider is configured, otherwise return deterministic local markdown.
+   * Returns { md, mode } so callers can pick the right toast.
+   */
+  const generateRecipeText = async (
+    selection: string[],
+    fallbackMatch: PantryMatch,
+    style: string
+  ): Promise<{ md: string; mode: "ai" | "local" }> => {
+    const fallbackMd = buildPantryRecipeMarkdown(fallbackMatch, {
+      useMissingAsOptional: true,
+    });
+
+    if (!isChefAiConfigured() || !isAuthed) {
+      return { md: fallbackMd, mode: "local" };
+    }
+
+    try {
+      const { fruits, vegetables } = pantryToRequestFields(selection);
+      const md = await chefAiRecipe({
+        fruit: fruits[0] ?? fallbackMatch.recipe.fruits[0],
+        fruits,
+        style,
+        vegetables,
+      });
+      return { md, mode: "ai" };
+    } catch (err) {
+      console.warn("Chef AI generation failed, falling back to local:", err);
+      return { md: fallbackMd, mode: "local" };
+    }
+  };
+
   const makeItWithAi = async (match: PantryMatch) => {
     if (!isChefAiConfigured()) {
       toast.error("Chef AI is not configured - using the built-in recipe.");
@@ -122,24 +177,40 @@ export const PantryMode = ({ onRecipeGenerated }: PantryModeProps) => {
     setActiveMatch(match.recipe.name);
     setIsAiGenerating(true);
     try {
-      const { fruits, vegetables } = pantryToRequestFields(match.have);
-      const md = await chefAiRecipe({
-        fruit: fruits[0] ?? match.recipe.fruits[0],
-        fruits,
-        style: match.recipe.style,
-        vegetables,
-      });
+      const { md, mode } = await generateRecipeText(
+        match.have,
+        match,
+        match.recipe.style
+      );
       onRecipeGenerated(md);
-      toast.success("Chef AI wrote your pantry recipe! 🥤🌴");
-    } catch (err) {
-      console.warn("Pantry AI generation failed, falling back to local:", err);
-      const fallback = buildPantryRecipeMarkdown(match, {
-        useMissingAsOptional: true,
-      });
-      onRecipeGenerated(fallback);
-      toast.info("Chef AI was unavailable - here's the built-in recipe.");
+      toast.success(
+        mode === "ai"
+          ? "Chef AI wrote your pantry recipe! 🥤🌴"
+          : "Chef AI was unavailable - here's the built-in recipe."
+      );
     } finally {
       setIsAiGenerating(false);
+    }
+  };
+
+  // Primary CTA: one recipe from the user's entire current selection.
+  const makeFromSelection = async () => {
+    const selection = [...pantry];
+    setIsCtaGenerating(true);
+    try {
+      const { md, mode } = await generateRecipeText(
+        selection,
+        buildSelectionMatch(selection),
+        "Smoothie"
+      );
+      onRecipeGenerated(md);
+      toast.success(
+        mode === "ai"
+          ? "Chef AI wrote a recipe from your ingredients! 🥤🌴"
+          : "Your pantry recipe is ready to blend! 🥤"
+      );
+    } finally {
+      setIsCtaGenerating(false);
     }
   };
 
@@ -236,6 +307,27 @@ export const PantryMode = ({ onRecipeGenerated }: PantryModeProps) => {
               {oneAwayCount} more need just one extra ingredient
             </div>
           )}
+        </div>
+      )}
+
+      {/* Primary CTA: one recipe from everything currently ticked. */}
+      {pantry.length > 0 && (
+        <div className="flex justify-center">
+          <Button
+            size="lg"
+            className="w-full max-w-md gradient-tropical text-foreground font-semibold shadow-tropical"
+            onClick={makeFromSelection}
+            disabled={isCtaGenerating}
+          >
+            {isCtaGenerating ? (
+              <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+            ) : (
+              <Sparkles className="w-5 h-5 mr-2" />
+            )}
+            {isCtaGenerating
+              ? "Generating your recipe..."
+              : "Generate recipe from my ingredients"}
+          </Button>
         </div>
       )}
 

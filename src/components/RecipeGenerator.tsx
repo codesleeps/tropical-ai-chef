@@ -1002,16 +1002,7 @@ ${recipe.generationTime ? ` *in ${recipe.generationTime}ms*` : ""}`;
         {/* ---------------- Step 1: Pick fruit + style ---------------- */}
         {activeStep === 1 && (
           <div className="space-y-6">
-            <div className="text-center">
-              <h3 className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                Pick your fruit
-              </h3>
-              <p className="text-sm text-muted-foreground mt-1">
-                Choose up to 5 tropical fruits and a style - that's all you need
-                to get started.
-              </p>
-            </div>
-
+            {/* Style first: the user picks a style before anything else. */}
             <div className="space-y-2">
               <Label htmlFor="style" className="text-base font-medium">
                 Juice Style *
@@ -1039,13 +1030,21 @@ ${recipe.generationTime ? ` *in ${recipe.generationTime}ms*` : ""}`;
               </Select>
             </div>
 
-            <div className="space-y-2">
-              <Label className="text-base font-medium">
-                Tropical Fruits * (Select up to 5)
-              </Label>
-              <p className="text-sm text-muted-foreground">
-                {selectedFruits.length}/5 selected
+            {/* Heading immediately followed by the fruit grid. */}
+            <div className="text-center">
+              <h3 className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                Pick your fruit
+              </h3>
+              <p className="text-sm text-muted-foreground mt-1">
+                Choose up to 5 tropical fruits and a style - that's all you need
+                to get started.{" "}
+                <span className="whitespace-nowrap">
+                  {selectedFruits.length}/5 selected
+                </span>
               </p>
+            </div>
+
+            <div className="space-y-2">
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                 {TROPICAL_FRUITS.map((fruit) => {
                   const isSelected = selectedFruits.includes(fruit.name);

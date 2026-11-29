@@ -21,7 +21,7 @@ export const TropicalHero = ({ onGetStarted }: TropicalHeroProps) => {
     return () => clearInterval(interval);
   }, []);
   return (
-    <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 sm:pt-24">
       {/* Animated Background Elements */}
       <div className="absolute inset-0">
         {/* Floating Fruit Elements */}
