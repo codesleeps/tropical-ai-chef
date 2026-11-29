@@ -315,7 +315,7 @@ export const PantryMode = ({ onRecipeGenerated }: PantryModeProps) => {
         <div className="flex justify-center">
           <Button
             size="lg"
-            className="w-full max-w-md gradient-tropical text-foreground font-semibold shadow-tropical"
+            className="w-full max-w-md px-4 sm:px-6 gradient-tropical text-foreground font-semibold shadow-tropical"
             onClick={makeFromSelection}
             disabled={isCtaGenerating}
           >
@@ -324,9 +324,9 @@ export const PantryMode = ({ onRecipeGenerated }: PantryModeProps) => {
             ) : (
               <Sparkles className="w-5 h-5 mr-2" />
             )}
-            {isCtaGenerating
-              ? "Generating your recipe..."
-              : "Generate recipe from my ingredients"}
+            <span className="truncate">
+              {isCtaGenerating ? "Generating your recipe..." : "Generate my recipe"}
+            </span>
           </Button>
         </div>
       )}
