@@ -319,7 +319,7 @@ export const PantryMode = ({ onRecipeGenerated }: PantryModeProps) => {
               <Sparkles className="w-5 h-5 mr-2" />
             )}
             <span className="truncate">
-              {isCtaGenerating ? "Generating your recipe..." : "Generate my recipe"}
+              {isCtaGenerating ? "Generating your drink..." : "Generate my drink"}
             </span>
           </Button>
         </div>

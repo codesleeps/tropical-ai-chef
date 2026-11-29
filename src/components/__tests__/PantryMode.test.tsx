@@ -119,7 +119,7 @@ describe("PantryMode", () => {
     render(<PantryMode onRecipeGenerated={onRecipeGenerated} />);
 
     const cta = screen.getByRole("button", {
-      name: /generate my recipe/i,
+      name: /generate my drink/i,
     });
     expect(cta).toBeInTheDocument();
 
@@ -146,7 +146,7 @@ describe("PantryMode", () => {
 
     await user.click(
       screen.getByRole("button", {
-        name: /generate my recipe/i,
+        name: /generate my drink/i,
       })
     );
 
