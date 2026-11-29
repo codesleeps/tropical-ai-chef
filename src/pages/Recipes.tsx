@@ -135,8 +135,8 @@ const Recipes = () => {
         </section>
 
         {/* Recipe Generator */}
-        <section className="px-6 pb-12">
-          <div className="container mx-auto">
+        <section className="px-4 pb-12 sm:px-6">
+          <div className="mx-auto w-full">
             <div className="text-center mb-8">
               <h2 className="text-4xl md:text-5xl font-bold mb-6 relative">
                 {mode === "creator" ? "Custom Recipe Creator" : "Cook From Your Pantry"}
@@ -190,8 +190,8 @@ const Recipes = () => {
 
         {/* Recipe Display */}
         {currentRecipe && (
-          <section id="recipe-display-section" className="px-6 pb-12 transition-all duration-500">
-            <div className="container mx-auto">
+          <section id="recipe-display-section" className="px-4 pb-12 transition-all duration-500 sm:px-6">
+            <div className="mx-auto w-full">
               <RecipeDisplay recipe={currentRecipe} />
             </div>
           </section>
