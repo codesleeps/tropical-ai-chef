@@ -23,6 +23,7 @@ import {
 } from "@/utils/pantryMatch";
 import { chefAiRecipe, isChefAiConfigured } from "@/utils/chefAi";
 import { useAuth } from "@/components/auth/AuthContext";
+import { SelectionChip } from "@/components/SelectionChip";
 
 const PANTRY_STORAGE_KEY = "tropical_pantry";
 
@@ -269,21 +270,13 @@ export const PantryMode = ({ onRecipeGenerated }: PantryModeProps) => {
                   {items.map((item) => {
                     const isSelected = pantry.includes(item.name);
                     return (
-                      <button
+                      <SelectionChip
                         key={item.id}
-                        type="button"
-                        onClick={() => toggle(item.name)}
-                        aria-pressed={isSelected}
-                        className={`flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs transition-all ${
-                          isSelected
-                            ? "border-primary bg-primary/10 font-medium text-foreground ring-1 ring-primary/40"
-                            : "border-border bg-card hover:border-primary/50"
-                        }`}
-                      >
-                        <span aria-hidden="true">{item.emoji}</span>
-                        <span>{item.name}</span>
-                        {isSelected && <Check className="w-3 h-3 text-primary" />}
-                      </button>
+                        label={item.name}
+                        emoji={item.emoji}
+                        selected={isSelected}
+                        onToggle={() => toggle(item.name)}
+                      />
                     );
                   })}
                 </div>
@@ -304,7 +297,8 @@ export const PantryMode = ({ onRecipeGenerated }: PantryModeProps) => {
           </div>
           {oneAwayCount > 0 && (
             <div className="text-sm text-muted-foreground">
-              {oneAwayCount} more need just one extra ingredient
+              {oneAwayCount} more recipe{oneAwayCount === 1 ? "" : "s"} need
+              {oneAwayCount === 1 ? "s" : ""} just one extra ingredient
             </div>
           )}
         </div>

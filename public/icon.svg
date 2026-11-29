@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tropicalBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B35"/>
+      <stop offset="40%" stop-color="#F7931E"/>
+      <stop offset="68%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#4CAF50"/>
+    </linearGradient>
+    <clipPath id="glassClip">
+      <path d="M150 176 H362 L330 428 Q326 452 302 452 H210 Q186 452 182 428 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Full-bleed background -->
+  <rect width="512" height="512" fill="url(#tropicalBg)"/>
+
+  <!-- Straw, behind the glass rim -->
+  <g transform="rotate(18 320 170)">
+    <rect x="306" y="86" width="34" height="250" rx="17" fill="#FFFFFF"/>
+    <rect x="306" y="152" width="34" height="30" fill="#FF6B35" opacity="0.55"/>
+  </g>
+
+  <!-- Glass: bold white silhouette, readable down to 16px -->
+  <path d="M150 176 H362 L330 428 Q326 452 302 452 H210 Q186 452 182 428 Z" fill="#FFFFFF"/>
+
+  <!-- Juice inside the glass -->
+  <g clip-path="url(#glassClip)">
+    <rect x="140" y="248" width="240" height="220" fill="#FF8F00"/>
+    <rect x="140" y="248" width="240" height="52" fill="#FFC107"/>
+    <!-- ice cubes -->
+    <rect x="196" y="300" width="52" height="52" rx="10" fill="#FFFFFF" opacity="0.55"/>
+    <rect x="272" y="348" width="46" height="46" rx="10" fill="#FFFFFF" opacity="0.45"/>
+  </g>
+
+  <!-- Rim highlight -->
+  <rect x="150" y="176" width="212" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+
+  <!-- White outline keeps the silhouette readable at 16px -->
+  <path d="M150 176 H362 L330 428 Q326 452 302 452 H210 Q186 452 182 428 Z" stroke="#FFFFFF" stroke-width="20" stroke-linejoin="round" fill="none"/>
+
+  <!-- Leaf garnish on the rim -->
+  <path d="M356 176 C392 152 412 168 418 196 C390 208 366 200 356 176 Z" fill="#2E7D32" opacity="0.9"/>
+</svg>

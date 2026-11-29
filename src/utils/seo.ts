@@ -116,7 +116,7 @@ export const generateWebManifest = () => {
         purpose: "any maskable",
       },
       {
-        src: "/icon-apple-touch.svg",
+        src: "/icon-apple-touch.png",
         sizes: "180x180",
         type: "image/svg+xml",
         purpose: "any",

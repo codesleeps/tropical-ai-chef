@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { SelectionChip } from "@/components/SelectionChip";
 import {
   Dialog,
   DialogContent,
@@ -999,7 +1000,7 @@ ${recipe.generationTime ? ` *in ${recipe.generationTime}ms*` : ""}`;
           </Alert>
         )}
 
-        {/* ---------------- Step 1: Pick fruit + style ---------------- */}
+        {/* ---------------- Step 1: Style + fruit (Pantry-style compact card) ---------------- */}
         {activeStep === 1 && (
           <div className="space-y-6">
             {/* Style first: the user picks a style before anything else. */}
@@ -1030,30 +1031,36 @@ ${recipe.generationTime ? ` *in ${recipe.generationTime}ms*` : ""}`;
               </Select>
             </div>
 
-            {/* Heading immediately followed by the fruit grid. */}
-            <div className="text-center">
-              <h3 className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                Pick your fruit
-              </h3>
-              <p className="text-sm text-muted-foreground mt-1">
-                Choose up to 5 tropical fruits and a style - that's all you need
-                to get started.{" "}
-                <span className="whitespace-nowrap">
+            {/* Same compact chip card as Pantry Mode - one tappable block, no long scroll. */}
+            <div className="space-y-3 rounded-xl border bg-card p-4 shadow-sm">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+                  <span aria-hidden="true">🥭</span>
+                  Pick your fruit
+                </h3>
+                <span className="text-xs text-muted-foreground">
                   {selectedFruits.length}/5 selected
                 </span>
+              </div>
+              <p className="text-sm text-muted-foreground">
+                Tap a fruit to add or remove it - up to 5, in the order you tap
+                them.
               </p>
-            </div>
-
-            <div className="space-y-2">
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+              <div className="flex flex-wrap gap-1.5">
                 {TROPICAL_FRUITS.map((fruit) => {
                   const isSelected = selectedFruits.includes(fruit.name);
                   const canSelect = selectedFruits.length < 5 || isSelected;
 
                   return (
-                    <div
+                    <SelectionChip
                       key={fruit.id}
-                      onClick={() => {
+                      label={fruit.name}
+                      emoji={fruit.emoji}
+                      selected={isSelected}
+                      order={isSelected ? selectedFruits.indexOf(fruit.name) + 1 : undefined}
+                      disabled={!canSelect}
+                      tone={fruit.color}
+                      onToggle={() => {
                         if (!canSelect && !isSelected) return;
 
                         // Functional update keeps rapid clicks correct.
@@ -1075,24 +1082,7 @@ ${recipe.generationTime ? ` *in ${recipe.generationTime}ms*` : ""}`;
                           return next;
                         });
                       }}
-                      className={`cursor-pointer rounded-xl p-4 text-center transition-all duration-200 hover:scale-105 border-2 relative ${
-                        isSelected
-                          ? "border-primary bg-primary/10 shadow-lg"
-                          : canSelect
-                          ? "border-border bg-card hover:border-primary/50"
-                          : "border-border bg-card opacity-50 cursor-not-allowed"
-                      } ${fruit.color}`}
-                    >
-                      {isSelected && (
-                        <div className="absolute -top-2 -right-2 w-6 h-6 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-xs font-bold">
-                          {selectedFruits.indexOf(fruit.name) + 1}
-                        </div>
-                      )}
-                      <div className="text-3xl mb-2">{fruit.emoji}</div>
-                      <div className="text-sm font-medium text-foreground">
-                        {fruit.name}
-                      </div>
-                    </div>
+                    />
                   );
                 })}
               </div>
@@ -1131,34 +1121,30 @@ ${recipe.generationTime ? ` *in ${recipe.generationTime}ms*` : ""}`;
                     {selectedVegetables.length}/5 selected
                   </span>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-                  <div
-                    onClick={() => {
+                <div className="flex flex-wrap gap-1.5">
+                  <SelectionChip
+                    label="None"
+                    emoji="🚫"
+                    selected={selectedVegetables.length === 0}
+                    onToggle={() => {
                       setSelectedVegetables([]);
                       setFormData((prev) => ({ ...prev, vegetables: "none" }));
                     }}
-                    className={`cursor-pointer rounded-xl p-3 text-center transition-all duration-200 hover:scale-105 border-2 ${
-                      selectedVegetables.length === 0
-                        ? "border-primary bg-primary/10 shadow-lg"
-                        : "border-border bg-card hover:border-primary/50"
-                    }`}
-                  >
-                    <div className="text-2xl mb-1">🚫</div>
-                    <div className="text-xs font-medium text-foreground">
-                      None
-                    </div>
-                  </div>
+                  />
                   {VEGETABLES.map((vegetable) => {
-                    const isSelected = selectedVegetables.includes(
-                      vegetable.name
-                    );
-                    const canSelect =
-                      selectedVegetables.length < 5 || isSelected;
+                    const isSelected = selectedVegetables.includes(vegetable.name);
+                    const canSelect = selectedVegetables.length < 5 || isSelected;
 
                     return (
-                      <div
+                      <SelectionChip
                         key={vegetable.id}
-                        onClick={() => {
+                        label={vegetable.name}
+                        emoji={vegetable.emoji}
+                        selected={isSelected}
+                        order={isSelected ? selectedVegetables.indexOf(vegetable.name) + 1 : undefined}
+                        disabled={!canSelect}
+                        tone={vegetable.color}
+                        onToggle={() => {
                           if (!canSelect && !isSelected) return;
 
                           // Functional update keeps rapid clicks correct.
@@ -1174,24 +1160,7 @@ ${recipe.generationTime ? ` *in ${recipe.generationTime}ms*` : ""}`;
                             return next;
                           });
                         }}
-                        className={`cursor-pointer rounded-xl p-3 text-center transition-all duration-200 hover:scale-105 border-2 relative ${
-                          isSelected
-                            ? "border-primary bg-primary/10 shadow-lg"
-                            : canSelect
-                            ? "border-border bg-card hover:border-primary/50"
-                            : "border-border bg-card opacity-50 cursor-not-allowed"
-                        } ${vegetable.color}`}
-                      >
-                        {isSelected && (
-                          <div className="absolute -top-2 -right-2 w-5 h-5 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-xs font-bold">
-                            {selectedVegetables.indexOf(vegetable.name) + 1}
-                          </div>
-                        )}
-                        <div className="text-2xl mb-1">{vegetable.emoji}</div>
-                        <div className="text-xs font-medium text-foreground">
-                          {vegetable.name}
-                        </div>
-                      </div>
+                      />
                     );
                   })}
                 </div>
