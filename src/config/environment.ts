@@ -78,7 +78,14 @@ export const env: EnvironmentConfig = {
   maxRecipesPerSession: getNumberEnvVar("VITE_MAX_RECIPES_PER_SESSION", 50),
 
   // URLs
-  baseUrl: getEnvVar("VITE_BASE_URL", "http://localhost:5173"),
+  // Canonical/OG URLs must never point at localhost in a production build.
+  baseUrl: (() => {
+    const configured = getEnvVar("VITE_BASE_URL", "");
+    const isBrowser = typeof window !== "undefined";
+    const local = isBrowser && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
+    if (configured && !local) return configured.replace(/\/$/, "");
+    return isBrowser && !local ? window.location.origin : configured || "http://localhost:5173";
+  })(),
   productionUrl: getEnvVar("VITE_PRODUCTION_URL"),
 
   // Analytics

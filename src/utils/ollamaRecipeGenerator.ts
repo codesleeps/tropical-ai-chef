@@ -57,8 +57,18 @@ export const OLLAMA_MODELS: Record<string, OllamaModel> = {
   }
 };
 
-// Check if Ollama is available
+// Check if Ollama is available.
+// Only ever probed from a local/dev origin: on the public site this would mean the app reaching
+// into a visitor's localhost, which is both useless (their Ollama would answer, not ours) and a
+// privacy problem. The deployed CSP blocks the port anyway; skipping the fetch keeps the console clean.
+const canProbeLocalAi = (): boolean => {
+  if (typeof window === "undefined") return false;
+  const host = window.location.hostname;
+  return host === "localhost" || host === "127.0.0.1" || host === "[::1]" || host.endsWith(".local");
+};
+
 export async function checkOllamaAvailability(): Promise<boolean> {
+  if (!canProbeLocalAi()) return false;
   try {
     const response = await fetch('http://localhost:11434/api/tags');
     return response.ok;
