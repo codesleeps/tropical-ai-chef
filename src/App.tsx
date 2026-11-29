@@ -13,6 +13,7 @@ import Orders from "./pages/Orders";
 import Recipes from "./pages/Recipes";
 import CostCalculatorPage from "./pages/CostCalculatorPage";
 import ForVenues from "@/pages/ForVenues";
+import Saved from "@/pages/Saved";
 import Analytics from "./pages/Analytics";
 import NotFound from "./pages/NotFound";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
@@ -134,6 +135,7 @@ const App = () => {
                 <Route path="/recipes" element={<Recipes />} />
                 <Route path="/cost-calculator" element={<CostCalculatorPage />} />
                 <Route path="/for-venues" element={<ForVenues />} />
+                <Route path="/saved" element={<Saved />} />
                 <Route path="/legal" element={<Legal />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                 <Route path="/terms-of-service" element={<TermsOfService />} />

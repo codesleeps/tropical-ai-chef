@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, User, Leaf, ChefHat, LogIn, LogOut } from "lucide-react";
+import { Menu, User, Leaf, ChefHat, LogIn, LogOut, Bookmark } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import {
   DropdownMenu,
@@ -82,6 +82,12 @@ export const Navigation = () => {
 
           {/* Account */}
           <div className="hidden lg:flex items-center space-x-3">
+            <Button variant="ghost" size="sm" asChild aria-label="Saved drinks">
+              <Link to="/saved" className="transition-all hover:scale-105">
+                <Bookmark className="w-4 h-4 mr-2" />
+                Saved
+              </Link>
+            </Button>
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -139,6 +145,13 @@ export const Navigation = () => {
                 ))}
 
                 <div className="border-t pt-4 space-y-3">
+                  <Button variant="ghost" className="w-full justify-start" asChild>
+                    <Link to="/saved" onClick={() => setIsOpen(false)}>
+                      <Bookmark className="w-4 h-4 mr-2" />
+                      Saved drinks
+                    </Link>
+                  </Button>
+
                   {user ? (
                     <>
                       <p className="truncate text-xs text-muted-foreground">{user.email}</p>

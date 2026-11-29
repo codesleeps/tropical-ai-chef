@@ -333,13 +333,22 @@ export const RecipeDisplay = ({ recipe }: RecipeDisplayProps) => {
       const saved = JSON.parse(localStorage.getItem("tropical_saved_recipes") || "[]");
       const alreadySaved = saved.some((r: { title: string }) => r.title === title);
       if (alreadySaved) {
-        toast.info("Recipe is already saved in your chest!");
+        toast.info("Already saved on this device", {
+          action: { label: "View saved", onClick: () => { window.location.href = "/saved"; } },
+        });
         return;
       }
       saved.push({ title, ingredients, instructions, tips, benefits, prepTime, servings, date: new Date().toISOString() });
       localStorage.setItem("tropical_saved_recipes", JSON.stringify(saved));
       setIsSaved(true);
-      toast.success("Saved recipe to your local chest! 💾🦜");
+      toast.success("Saved to this device", {
+        action: {
+          label: "View saved",
+          onClick: () => {
+            window.location.href = "/saved";
+          },
+        },
+      });
     } catch (e) {
       console.error(e);
       toast.error("Failed to save recipe locally.");
